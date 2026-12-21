@@ -1,0 +1,126 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+
+/** 公开文档站：https://docs.whaleal.com/mongo-analyzer/ */
+const siteUrl = process.env.DOCS_SITE_URL ?? 'https://docs.whaleal.com';
+const siteBaseUrl = process.env.DOCS_SITE_BASE_URL ?? '/mongo-analyzer/';
+
+const config: Config = {
+  title: 'MongoDB 日志诊断平台（mongo-analyzer）| Whaleal 文档',
+  tagline: 'MongoDB 日志与 FTDC 指标离线分析工具 · 慢查询分区间统计 · 不连库不上传',
+  favicon: 'img/favicon.png',
+  future: {v4: true},
+  url: siteUrl,
+  baseUrl: siteBaseUrl,
+  organizationName: 'whaleal-dev',
+  projectName: 'mongo-analyzer',
+  onBrokenLinks: 'throw',
+
+  // 手册是纯 GFM Markdown，正文含原生 HTML 横幅与 <placeholder> 文本，按 MDX 解析会构建失败。
+  markdown: {format: 'md'},
+
+  i18n: {
+    defaultLocale: 'zh-Hans',
+    locales: ['zh-Hans'],
+  },
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          routeBasePath: 'docs',
+          sidebarPath: './sidebars.ts',
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+  themes: [
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        hashed: true,
+        language: ['zh', 'en'],
+        indexDocs: true,
+        indexBlog: false,
+        docsRouteBasePath: 'docs',
+        searchResultLimits: 10,
+        searchResultContextMaxLength: 80,
+      },
+    ],
+  ],
+  themeConfig: {
+    image: 'https://docs.whaleal.com/img/social-card.svg',
+    navbar: {
+      title: 'mongo-analyzer · Whaleal',
+      items: [
+        {
+          type: 'docSidebar',
+          sidebarId: 'tutorialSidebar',
+          position: 'left',
+          label: '使用手册',
+        },
+        {
+          type: 'search',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'dark',
+      links: [
+        {
+          title: '手册',
+          items: [
+            {label: '手册首页', to: '/docs/'},
+            {label: '使用方法与限制', to: '/docs/user-guide'},
+            {label: '项目设计', to: '/docs/design'},
+          ],
+        },
+        {
+          title: '资源',
+          items: [
+            {label: '作者简介', href: 'https://docs.whaleal.com/resume-site/'},
+          ],
+        },
+        {
+          title: '独立子站',
+          items: [
+            {label: 'quick-sms', href: 'https://docs.whaleal.com/quick-sms/'},
+            {label: 'aihub', href: 'https://docs.whaleal.com/aihub/'},
+            {label: 'mongo-sync', href: 'https://docs.whaleal.com/mongo-sync/'},
+            {label: 'rds-sync', href: 'https://docs.whaleal.com/rds-sync/'},
+            {label: 'mongo-analyzer', href: 'https://docs.whaleal.com/mongo-analyzer/'},
+            {label: 'mongodb-exam-web', href: 'https://docs.whaleal.com/mongodb-exam-web/'},
+            {label: 'IELTS 雅思学习', href: 'https://ielts.whaleal.com/'},
+          ],
+        },
+        {
+          title: 'Whaleal 站点',
+          items: [
+            {label: '官网', href: 'https://www.whaleal.com'},
+            {label: '产品', href: 'https://www.whaleal.com/zh/products/'},
+            {label: '消息平台', href: 'https://www.whaleal.com/zh/platform/'},
+            {label: '渠道集成', href: 'https://www.whaleal.com/zh/integrations/'},
+            {label: '定价', href: 'https://www.whaleal.com/zh/pricing/'},
+            {label: '帮助中心', href: 'https://www.whaleal.com/zh/help/cart/'},
+            {label: '控制台', href: 'https://console.whaleal.com'},
+            {label: '弃单挽回', href: 'https://www.whaleal.com/install/'},
+          ],
+        },
+      ],
+      copyright: `Copyright (c) ${new Date().getFullYear()} Whaleal. All rights reserved.`,
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+      additionalLanguages: ['java', 'bash', 'json', 'properties'],
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

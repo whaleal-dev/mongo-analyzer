@@ -1,0 +1,82 @@
+# GitHub Pages 发布：构建 docs-site 的 Docusaurus，不再用根目录 Jekyll 渲染 README。
+# 公开地址：https://docs.whaleal.com/mongo-analyzer/
+# 文档真源是仓库的 README.md / ROADMAP.md / docs/ —— 构建前由 npm run sync-docs（prebuild 钩子）生成。
+# ⚠️ 仓库从 mongodb-log 改名 mongo-analyzer 后，Pages 地址随之变化，canonical/内链一律用新名。
+name: Deploy Docs Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "docs/**"
+      - "docs-site/**"
+      - "README.md"
+      - "ROADMAP.md"
+      - ".github/workflows/docs-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: docs-site
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            echo "发现 docs-site/package-lock.json，使用 npm ci"
+            npm ci --no-audit --no-fund
+          else
+            echo "暂无 docs-site/package-lock.json，退回 npm install"
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Typecheck docs
+        run: npm run typecheck
+
+      - name: Build docs
+        env:
+          GITHUB_PAGES: "true"
+          DOCS_SITE_URL: https://docs.whaleal.com
+          DOCS_SITE_BASE_URL: /mongo-analyzer/
+          DOCS_REPO: mongo-analyzer
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs-site/build
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
