@@ -24,6 +24,18 @@ const config: Config = {
         description: 'mongo-analyzer 是本地离线 MongoDB 日志与 FTDC 指标诊断工具，慢查询分区间统计、执行计划分析，不连库不上传，提供 Docker 镜像。',
       }),
     },
+    {
+      // 百度统计（docs.whaleal.com 站点）：docs 域各站共用同一 ID。
+      tagName: 'script',
+      attributes: {},
+      innerHTML: `var _hmt = _hmt || [];
+(function() {
+var hm = document.createElement("script");
+hm.src = "https://hm.baidu.com/hm.js?a592df7e4a0c989182fad01e4332e365";
+var s = document.getElementsByTagName("script")[0];
+s.parentNode.insertBefore(hm, s);
+})();`,
+    },
   ],
   url: siteUrl,
   baseUrl: siteBaseUrl,
