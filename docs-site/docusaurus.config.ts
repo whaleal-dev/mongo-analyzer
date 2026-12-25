@@ -7,7 +7,7 @@ const siteUrl = process.env.DOCS_SITE_URL ?? 'https://docs.whaleal.com';
 const siteBaseUrl = process.env.DOCS_SITE_BASE_URL ?? '/mongo-analyzer/';
 
 const config: Config = {
-  title: 'MongoDB 日志诊断平台（mongo-analyzer）',
+  title: 'MongoDB 日志诊断',
   tagline: 'MongoDB 日志与 FTDC 指标离线分析工具 · 慢查询分区间统计 · 不连库不上传',
   favicon: 'img/favicon.png',
   future: {v4: true},
@@ -41,6 +41,8 @@ s.parentNode.insertBefore(hm, s);
   baseUrl: siteBaseUrl,
   organizationName: 'whaleal-dev',
   projectName: 'mongo-analyzer',
+  // 百度统计 SPA 站内跳转 PV 补报（首屏由 <head> hm.js 上报，仅 docs.whaleal.com 放行）
+  clientModules: [require.resolve('./src/client/baidu-tongji.ts')],
   onBrokenLinks: 'throw',
 
   // 手册是纯 GFM Markdown，正文含原生 HTML 横幅与 <placeholder> 文本，按 MDX 解析会构建失败。

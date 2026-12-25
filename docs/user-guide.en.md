@@ -1,3 +1,7 @@
+---
+title: "User Guide"
+description: "Offline MongoDB log and FTDC metric analysis: startup, usage, and limitations."
+---
 # MongoDB Log & Metric Analyzer: User Guide and Limitations
 
 [简体中文](user-guide.md) | [English](user-guide.en.md) | [Back to project home](../README.en.md)

@@ -1,3 +1,7 @@
+---
+title: "落地状态与路线"
+description: "mongo-analyzer 已公开版本、发布验证记录与后续路线，列出可自行复核的验收证据。"
+---
 # MongoDB Log & Metric Analyzer Roadmap
 
 ## 当前阶段

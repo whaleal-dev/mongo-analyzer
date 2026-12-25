@@ -1,3 +1,7 @@
+---
+title: "使用手册"
+description: "mongo-analyzer 是本地离线 MongoDB 日志与 FTDC 指标诊断平台，支持慢查询统计与执行计划分析，不连库不上传。"
+---
 # MongoDB 日志诊断平台（mongo-analyzer）
 
 [简体中文](README.md) ｜ [English](README.en.md)

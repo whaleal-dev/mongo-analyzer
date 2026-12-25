@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Head from '@docusaurus/Head';
 import Heading from '@theme/Heading';
 
 import styles from './index.module.css';
@@ -31,7 +32,7 @@ function HomepageHeader() {
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div className="container">
         <Heading as="h1" className="hero__title">
-          {siteConfig.title}
+          MongoDB 日志诊断平台（mongo-analyzer）
         </Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>
@@ -75,7 +76,9 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="mongo-analyzer 是本地离线 MongoDB 日志与 FTDC 指标诊断工具，慢查询分区间统计、执行计划分析，不连库不上传，提供 Docker 镜像。">
+      description="mongo-analyzer 是本地离线 MongoDB 日志与 FTDC 指标诊断工具，慢查询统计、执行计划分析，不连库不上传，提供 Docker 镜像。">
+      {/* 首页 title 固定完整定位标题，不受文档页站点短名后缀影响 */}
+      <Head><title>MongoDB 日志诊断平台（mongo-analyzer）</title></Head>
       <HomepageHeader />
       <main>
         <QuickNavigation />

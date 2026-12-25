@@ -1,3 +1,7 @@
+---
+title: "项目设计"
+description: "mongo-analyzer 源码架构、解析算法、存储、API、资源边界与技术权衡，供维护者核对当前实现。"
+---
 # MongoDB Log & Metric Analyzer 项目设计
 
 ## 1．文档定位

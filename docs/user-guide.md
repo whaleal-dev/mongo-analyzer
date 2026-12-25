@@ -1,3 +1,7 @@
+---
+title: "使用方法与限制"
+description: "mongo-analyzer 启动方式、日志与 FTDC 指标分析步骤、本地数据管理，以及使用前必须了解的能力边界。"
+---
 # MongoDB Log & Metric Analyzer 使用方法与限制
 
 [简体中文](user-guide.md) ｜ [English](user-guide.en.md) ｜ [返回项目首页](../README.md)
