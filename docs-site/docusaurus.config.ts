@@ -11,6 +11,20 @@ const config: Config = {
   tagline: 'MongoDB 日志与 FTDC 指标离线分析工具 · 慢查询分区间统计 · 不连库不上传',
   favicon: 'img/favicon.png',
   future: {v4: true},
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {type: 'application/ld+json'},
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'MongoDB 日志诊断平台（mongo-analyzer）',
+        url: 'https://docs.whaleal.com/mongo-analyzer/',
+        inLanguage: 'zh-CN',
+        description: 'mongo-analyzer 是本地离线 MongoDB 日志与 FTDC 指标诊断工具，慢查询分区间统计、执行计划分析，不连库不上传，提供 Docker 镜像。',
+      }),
+    },
+  ],
   url: siteUrl,
   baseUrl: siteBaseUrl,
   organizationName: 'whaleal-dev',
