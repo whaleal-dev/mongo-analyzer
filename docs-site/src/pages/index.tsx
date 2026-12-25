@@ -75,7 +75,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title={siteConfig.title}
-      description="mongo-analyzer（MongoDB 日志诊断平台）是 Whaleal 出品的 MongoDB 日志与 FTDC 指标离线分析工具：慢查询分区间精确统计、执行计划与运行诊断，本地优先、不连库、不自动上传，提供 Docker 镜像。">
+      description="mongo-analyzer 是本地离线 MongoDB 日志与 FTDC 指标诊断工具，慢查询分区间统计、执行计划分析，不连库不上传，提供 Docker 镜像。">
       <HomepageHeader />
       <main>
         <QuickNavigation />

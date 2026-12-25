@@ -7,7 +7,7 @@ const siteUrl = process.env.DOCS_SITE_URL ?? 'https://docs.whaleal.com';
 const siteBaseUrl = process.env.DOCS_SITE_BASE_URL ?? '/mongo-analyzer/';
 
 const config: Config = {
-  title: 'MongoDB 日志诊断平台（mongo-analyzer）| Whaleal 文档',
+  title: 'MongoDB 日志诊断平台（mongo-analyzer）',
   tagline: 'MongoDB 日志与 FTDC 指标离线分析工具 · 慢查询分区间统计 · 不连库不上传',
   favicon: 'img/favicon.png',
   future: {v4: true},
